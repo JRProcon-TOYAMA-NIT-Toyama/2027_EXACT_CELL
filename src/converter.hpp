@@ -8,6 +8,7 @@ public:
     void convert( const DVAL* dval, VAL* val ){
         double numerator = dval->value;
         
+        
     }
 private:
 };
