@@ -1,5 +1,8 @@
 // 有効数字（sigfig）を求めるクラス
-// 各関数は計算結果の値ではなく、計算結果の有効数字の桁数を返す
+// add / sub / mul は 計算結果 と 計算結果の有効数字 をポインタの先に代入する
+//   result_out        ← 計算結果
+//   result_sigfig_out ← 計算結果の有効数字
+//   例) add(1200, 34, 2, 2, &result, &result_sigfig) → result = 1234、result_sigfig = 2
 //
 // add / sub（加算・減算）
 //   一番下の有効な桁の位が上にある方（精度の低い方）に合わせる
@@ -32,8 +35,9 @@ public:
     SigFigResolver(){}
     ~SigFigResolver(){}
 
-    int32_t add (int32_t val1, int32_t val2,
-        int32_t val1_sigfig, int32_t val2_sigfig
+    void add (int32_t val1, int32_t val2,
+        int32_t val1_sigfig, int32_t val2_sigfig,
+        int32_t* result_out, int32_t* result_sigfig_out
     ){
         int32_t result = val1 + val2;
         int32_t last_digit = GetLastDigit(val1, val2, val1_sigfig, val2_sigfig);
@@ -41,11 +45,13 @@ public:
         if(result_sigfig < 1){
             result_sigfig = 1;
         }
-        return result_sigfig;
+        *result_out = result;
+        *result_sigfig_out = result_sigfig;
     }
 
-    int32_t sub (int32_t val1, int32_t val2,
-        int32_t val1_sigfig, int32_t val2_sigfig
+    void sub (int32_t val1, int32_t val2,
+        int32_t val1_sigfig, int32_t val2_sigfig,
+        int32_t* result_out, int32_t* result_sigfig_out
     ){
         int32_t result = val1 - val2;
         int32_t last_digit = GetLastDigit(val1, val2, val1_sigfig, val2_sigfig);
@@ -53,11 +59,13 @@ public:
         if(result_sigfig < 1){
             result_sigfig = 1;
         }
-        return result_sigfig;
+        *result_out = result;
+        *result_sigfig_out = result_sigfig;
     }
 
-    int32_t mul (int32_t val1, int32_t val2,
-        int32_t val1_sigfig, int32_t val2_sigfig
+    void mul (int32_t val1, int32_t val2,
+        int32_t val1_sigfig, int32_t val2_sigfig,
+        int32_t* result_out, int32_t* result_sigfig_out
     ){
         int32_t result = val1 * val2;
         int32_t result_sigfig;
@@ -66,7 +74,8 @@ public:
         } else {
             result_sigfig = val2_sigfig;
         }
-        return result_sigfig;
+        *result_out = result;
+        *result_sigfig_out = result_sigfig;
     }
     
 
