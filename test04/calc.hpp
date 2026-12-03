@@ -74,8 +74,15 @@ public:
             &result.numerator,
             &result.fraction.number_sigfig_numerator
         );
-        result.denominator = a.denominator*b.denominator;
-        result.fraction.number_sigfig_denominator = a.fraction.number_sigfig_denominator*b.fraction.number_sigfig_denominator;
+        mul(a.denominator,
+            b.denominator,
+            a.fraction.number_sigfig_denominator,
+            b.fraction.number_sigfig_denominator,
+            &tmp_val[2],
+            &tmp_sigfig[2]
+        );
+        result.denominator = tmp_val[2];
+        result.fraction.number_sigfig_denominator = tmp_sigfig[2];
 
         return result;
     }
