@@ -24,6 +24,7 @@ static void check(const char* name, OpFn op, SigNum a, SigNum b,
     }
 }
 
+
 #define ADD(av, as, bv, bs, v, s) check("add", SigNum::add, SigNum(av, as), SigNum(bv, bs), true, v, s)
 #define SUB(av, as, bv, bs, v, s) check("sub", SigNum::sub, SigNum(av, as), SigNum(bv, bs), true, v, s)
 #define MUL(av, as, bv, bs, v, s) check("mul", SigNum::mul, SigNum(av, as), SigNum(bv, bs), true, v, s)
