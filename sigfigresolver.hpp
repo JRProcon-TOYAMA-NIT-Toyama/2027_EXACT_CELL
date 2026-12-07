@@ -70,12 +70,10 @@ private:
     int64_t return_count(int64_t num)
     {
 	    int64_t digit = 0;
-
         do {
             num /= 10;
             digit++;
         } while(num != 0);
-
         return digit;
     }
 };
