@@ -1,5 +1,5 @@
-#ifndef SIGFIGRESOLVER_HPP
-#define SIGFIGRESOLVER_HPP
+#ifndef SIGFIGRESOLVER_HPP_
+#define SIGFIGRESOLVER_HPP_
 
 #include <cstdint>
 #include "val_struct.hpp"
@@ -18,55 +18,31 @@ public:
 
     void add(int64_t *result, int64_t *result_sigfig)
     {
-        int64_t a_min_digit, b_min_digit;
-        int64_t result_min_digit;
-
-        // どちらかが「有効数字なし」(0)なら結果もなし
-        if(a_sigfig == 0 || b_sigfig == 0){
-            *result = a + b;
-            *result_sigfig = 0;
-            return;
-        }
-
-        if(a_sigfig == -1 && b_sigfig == -1){
-            *result = a + b;
-            *result_sigfig = -1;
-            return;
-        }else if(a_sigfig == -1){
-            b_min_digit = get_min_digit(b, b_sigfig);
-            result_min_digit = b_min_digit;
-        }else if(b_sigfig == -1){
-            a_min_digit = get_min_digit(a, a_sigfig);
-            result_min_digit = a_min_digit;
-        }else{
-            a_min_digit = get_min_digit(a, a_sigfig);
-            b_min_digit = get_min_digit(b, b_sigfig);
-
-            if(a_min_digit > b_min_digit){
-                result_min_digit = a_min_digit;
-            }else{
-                result_min_digit = b_min_digit;
-            }
-        }
-
         *result = a + b;
 
-        int64_t digit_count = 0;
-        int64_t value = *result;
-
-        if(value < 0){ value = -value; }
-        if(value == 0){
-            digit_count = 1;
-        }else{
-            while(value > 0){
-                value /= 10;
-                digit_count++;
-            }
-        }
-        *result_sigfig = digit_count - result_min_digit;
-        if(*result_sigfig < 1){
+        if(a_sigfig == 0 || b_sigfig == 0){
             *result_sigfig = 0;
+            return;
+        }else if(a_sigfig == -1 && b_sigfig == -1){
+            *result_sigfig = -1;
+            return;
         }
+        int64_t a_digit_num, b_digit_num, min_digit;
+        a_digit_num = return_count(a) - a_sigfig;
+        b_digit_num = return_count(b) - b_sigfig;
+
+        if(a_sigfig == -1){
+            min_digit = b_digit_num;
+        }else if(b_sigfig == -1){
+            min_digit = a_digit_num;
+        }else if(a_digit_num > b_digit_num){
+            min_digit = a_digit_num;
+        }else{
+            min_digit = b_digit_num;
+        }
+
+        *result_sigfig = return_count(*result) - min_digit;
+        if(*result_sigfig < 1){ *result_sigfig = 0; }
     }
 
     void mult(int64_t *result, int64_t *result_sigfig)
@@ -91,19 +67,16 @@ private:
     int64_t a, b;
     int64_t a_sigfig, b_sigfig;
 
-    // 最下位の有効桁の指数を取得
-    int64_t get_min_digit(int64_t value, int64_t sigfig)
+    int64_t return_count(int64_t num)
     {
-        if(sigfig <= 0){ return 0; }
-        if(value < 0){value = -value;}
-        int64_t digit_count = 0;
+	    int64_t digit = 0;
 
-        while(value > 0){
-            value /= 10;
-            digit_count++;
-        }
+        do {
+            num /= 10;
+            digit++;
+        } while(num != 0);
 
-        return digit_count - sigfig;
+        return digit;
     }
 };
 
